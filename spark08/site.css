@@ -191,3 +191,10 @@
 @media(max-width:369px){.promise08 .actions08{gap:12px}.act08,.read08{font-size:13px}.promise08 .act08{padding-inline:11px}.eyeline{font-size:8px}.edition08 button{padding:9px 11px}}
 @media(prefers-reduced-motion:reduce){.s8-web *{transition:none!important;animation:none!important}.s8-web [data-tilt]{transform:none!important}}
 
+/* Match the ink and edge treatment of the printed Original cards. */
+.idea08.chemistry .diagram08 img{filter:drop-shadow(0 0 1px #441f00e6) drop-shadow(0 1.4px 1px #472100a6)}
+.idea08.biology .diagram08 img{filter:drop-shadow(0 1px 1.4px #002810bb)}
+.idea08[href$="-mystery.html"] .diagram08{background:#030302 center 21% / 105% auto no-repeat;box-shadow:inset 0 0 0 1px #cda45369}
+.idea08[href$="/mirror-mystery.html"] .diagram08{background-image:url('./faces/mirror-mystery-premium.webp')}
+.idea08[href$="/prime-mystery.html"] .diagram08{background-image:url('./faces/prime-mystery-premium.webp')}
+.idea08[href$="-mystery.html"] .diagram08 b{visibility:hidden}
