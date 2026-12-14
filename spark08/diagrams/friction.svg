@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 70">
+ <g fill="none" stroke="white" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="24" y="23" width="52" height="23" rx="2"/><path d="M8 48H92 M76 34H95M89 28L95 34L89 40"/>
+   <path d="M39 55H10M15 50L10 55L15 60" stroke-width="1.7"/><text stroke="none" fill="white" font-family="Arial,sans-serif" text-anchor="middle" x="49" y="14" font-size="8">Pull</text><text stroke="none" fill="white" font-family="Arial,sans-serif" text-anchor="middle" x="69" y="62" font-size="7">Static friction</text></g></svg>

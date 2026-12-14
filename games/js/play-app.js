@@ -7,8 +7,8 @@ import {
   attachDisplayToRoom, markConnected, currentPlayerId, ensureUserProfile, MAX_PLAYERS, MIN_PLAYERS,
   approveMember
 } from './room.js';
-import { loadOrCreateCollection, loadProfile, setThemePref, previewTheme, themeAsEdition } from './deck.js';
-import { loadCardArt, renderCardInstance } from './cards.js';
+import { loadOrCreateCollection } from './deck.js';
+import { renderCardInstance } from './game-faces.js';
 import { loadAnswerKey, gradeAll } from './host-score.js';
 
 const $ = id => document.getElementById(id);
@@ -26,8 +26,7 @@ let selectionRoundId = null;
 let drawnHandRoundId = null;
 let myLocked = false;
 let answerKeyLoaded = false;
-let themePref = sessionStorage.getItem('sparkonScreenSkin') || 'premium';
-let artReady = false;
+
 let ownedCards = [];
 let accountGeneration = 0;
 
@@ -65,76 +64,28 @@ function updateAccountChip(user) {
   }
 }
 
-function applyThemeUI() {
-  const theme = previewTheme(themePref);
-  document.documentElement.dataset.theme = theme === 'basic' ? 'original' : theme;
-  const logo = $('logo');
-  if (logo) logo.src = theme === 'basic' ? '/games/assets/logo-original.svg' : '/games/assets/logo.svg';
-  const orig = $('skinOriginal');
-  const prem = $('skinPremium');
-  const hero = $('skinHero');
-  if (orig) orig.setAttribute('aria-pressed', String(theme === 'basic'));
-  if (prem) {
-    prem.setAttribute('aria-pressed', String(theme === 'premium'));
-    prem.disabled = false;
-  }
-  if (hero) {
-    hero.setAttribute('aria-pressed', String(theme === 'hero'));
-    hero.disabled = false;
-  }
-  const help = $('skinHelp');
-  if (help) {
-    help.textContent = theme === 'basic'
-      ? 'Original screen · cards keep their owned edition.'
-      : `${theme === 'hero' ? 'Hero' : 'Premium'} screen · cards keep their owned edition.`;
-  }
-}
-
-async function setSkin(pref) {
-  themePref = pref;
-  window.SparkONSkin?.set(pref);
-  sessionStorage.setItem('sparkonScreenSkin', pref);
-  applyThemeUI();
-  const u = getAuth()?.currentUser;
-  if (u && !u.isAnonymous) {
-    try { await setThemePref(u.uid, pref); } catch { /* non-fatal */ }
-  }
-  // Remount hand so theme treatment refreshes
-  if (room && room.phase === 'question' && !myLocked) {
-    drawnHandRoundId = null;
-    const rounds = mainRounds();
-    const idx = room.roundIndex || 0;
-    const round = pack.rounds.find(r => r.id === room.roundId) || rounds[idx];
-    if (round) drawHand(round);
-  }
-}
-
 function setAuthUI(user) {
   const generation = ++accountGeneration;
   ownedCards = [];
   const isAnon = !!(user && user.isAnonymous);
   $('btnSignIn').classList.toggle('hide', !!user && !isAnon);
   $('btnSignOut').classList.toggle('hide', !user || isAnon);
+  $('btnGuest').classList.toggle('hide', !!user);
   updateAccountChip(user);
   if (user && !isAnon) {
-    $('authStatus').textContent = `Signed in as ${user.displayName || user.email || 'Google'} · deck saves to your account`;
+    $('authStatus').textContent = '';
     ensureUserProfile(user).then(async () => {
       const loadedCards = await loadOrCreateCollection(user.uid);
       if (generation !== accountGeneration) return;
       ownedCards = loadedCards;
-      const profile = await loadProfile(user.uid);
-      if (generation !== accountGeneration) return;
-      themePref = sessionStorage.getItem('sparkonScreenSkin') || 'premium';
-      applyThemeUI();
     }).catch(e => {
       $('authStatus').textContent = 'Signed in, but collection sync failed: ' + e.message;
     });
   } else if (isAnon) {
     $('authStatus').textContent = 'Continuing as guest · deck will not sync across devices';
   } else {
-    $('authStatus').textContent = 'Guest mode · progress is temporary unless you sign in';
+    $('authStatus').textContent = '';
   }
-  applyThemeUI();
 }
 
 function renderLobby() {
@@ -162,12 +113,12 @@ function renderLobby() {
     const host = isHost();
     if (pending.length) {
       const h = document.createElement('h2');
-      h.textContent = host ? 'Waiting for your approve' : 'Pending';
+      h.textContent = host ? 'Waiting for your approval' : 'Pending';
       pendingBox.append(h);
       pending.forEach(m => {
         const row = document.createElement('div');
         row.className = 'slot';
-        row.innerHTML = `<div class="nick">${escape(m.nickname)}</div><div class="meta">Waiting for host approve${m.homeLabel ? ' · Home ' + escape(m.homeLabel) : ''}</div>`;
+        row.innerHTML = `<div class="nick">${escape(m.nickname)}</div><div class="meta">Waiting for host approval${m.homeLabel ? ' · Home ' + escape(m.homeLabel) : ''}</div>`;
         if (host) {
           const btn = document.createElement('button');
           btn.type = 'button';
@@ -185,11 +136,11 @@ function renderLobby() {
   }
   $('displayCount').textContent = `${displays.length} / 2`;
   $('displayWarn').textContent = displays.length < 2
-    ? 'Tip: pair both TVs when ready. Missing displays warn only.'
+    ? 'TVs are optional. The host can pair up to two screens.'
     : 'Both displays paired.';
   const host = isHost();
   $('btnStart').classList.toggle('hide', !host);
-  $('btnPairTv').disabled = !host && displays.length >= 2;
+  $('hostPair').classList.toggle('hide', !host || displays.length >= 2);
   const enough = approved.length >= MIN_PLAYERS;
   const allReady = enough && approved.every(m => m.ready);
   $('btnStart').disabled = !(host && allReady);
@@ -201,13 +152,13 @@ function renderLobby() {
     $('btnReady').disabled = false;
     if (host) {
       if (pending.length) {
-        $('lobbyStatus').textContent = `${pending.length} waiting for approve. Need ${MIN_PLAYERS}–${MAX_PLAYERS} ready to start.`;
+        $('lobbyStatus').textContent = `${pending.length} awaiting approval. Need ${MIN_PLAYERS}–${MAX_PLAYERS} ready to start.`;
       } else if (!enough) {
         $('lobbyStatus').textContent = `${approved.length} / ${MAX_PLAYERS} seated — need at least ${MIN_PLAYERS} approved & ready to start.`;
       } else if (allReady) {
         $('lobbyStatus').textContent = `${approved.length} ready — you can start (2–6).`;
       } else {
-        $('lobbyStatus').textContent = 'Waiting for ready…';
+        $('lobbyStatus').textContent = 'Everyone needs to tap “I’m ready” before you can start.';
       }
     } else {
       $('lobbyStatus').textContent = self?.ready ? 'Ready — waiting for host.' : "Tap I'm ready when you are.";
@@ -268,12 +219,12 @@ function renderRound() {
       : null;
     const spark = mine && mine.total === 2;
     $('revealPanel').innerHTML = `
-      <h2 class="${spark ? 'spark-on' : ''}">${mine ? (spark ? 'Spark on! +2' : `+${mine.total} point${mine.total === 1 ? '' : 's'}`) : 'Reveal'}</h2>
+      <h2 class="${spark ? 'spark-on' : !mine ? '' : mine.total ? 'partial' : 'missed'}">${mine ? (spark ? 'Spark on! +2' : `+${mine.total} point${mine.total === 1 ? '' : 's'}`) : 'Reveal'}</h2>
       <p><strong>Concept:</strong> ${escape(cards[rev.correctConcept]?.title || '')}</p>
       <p><strong>Answer:</strong> ${escape(opt?.text || rev.correctOption || '')}</p>
       <p>${escape(rev.explanation || '')}</p>
       <p class="muted">${escape(explainer ? ('Explain-it (not scored) · ' + explainer.nickname + ' — ' + (round.discussion || '')) : ('Explain-it (not scored): ' + (round.discussion || '')))}</p>`;
-    if (artReady && rev.correctConcept) {
+    if (rev.correctConcept) {
       const wrap = document.createElement('div');
       wrap.className = 'reveal-card';
       wrap.append(renderCardInstance({
@@ -284,7 +235,7 @@ function renderRound() {
       $('revealPanel').append(wrap);
     }
     if (room.phase === 'scores') appendScoreTable($('revealPanel'));
-    $('btnHostNext').textContent = idx >= rounds.length - 1 ? 'Host: finish' : 'Host: next round';
+    $('btnHostNext').textContent = room.phase === 'reveal' ? 'Show scores' : idx >= rounds.length - 1 ? 'Finish' : 'Next round';
   }
 }
 
@@ -318,7 +269,7 @@ function drawHand(round) {
     selectionRoundId = round.id;
     drawnHandRoundId = null;
   }
-  // Keep mounted hand when only answers update — but remount if theme forced clear
+  // Keep the current hand while answers update.
   if (drawnHandRoundId === round.id && $('hand')?.childElementCount) {
     updateLock();
     return;
@@ -340,22 +291,17 @@ function drawHand(round) {
     b.dataset.conceptId = id;
     b.setAttribute('aria-pressed', 'false');
     b.setAttribute('aria-label', c?.title || id);
-    if (artReady) {
-      const front = renderCardInstance({
-        instanceId: `hand-${id}`,
-        conceptId: id,
-        edition: ownedCardFor(ownedCards, id).edition
-      }, { compact: true });
-      front.setAttribute('aria-hidden', 'true');
-      b.append(front);
-      const caption = document.createElement('span');
-      caption.className = 'hand-caption muted';
-      caption.textContent = c?.title || id;
-      b.append(caption);
-    } else {
-      b.className = `concept ${c?.subject || ''}`;
-      b.innerHTML = `<span class="badge">${escape(c?.subject || '')}</span><div>${escape(c?.title || id)}</div>`;
-    }
+    const front = renderCardInstance({
+      instanceId: `hand-${id}`,
+      conceptId: id,
+      edition: ownedCardFor(ownedCards, id).edition
+    }, { compact: true });
+    front.setAttribute('aria-hidden', 'true');
+    b.append(front);
+    const caption = document.createElement('span');
+    caption.className = 'hand-caption muted';
+    caption.textContent = c?.title || id;
+    b.append(caption);
     b.onclick = () => {
       if (myLocked) return;
       selectedConcept = id;
@@ -408,7 +354,7 @@ function renderEnd() {
   appendScoreTable(box);
   const p = document.createElement('p');
   p.className = 'muted';
-  p.textContent = 'Max 16 points. Cosmetics never changed these scores. Choose one idea you can explain to someone else.';
+  p.textContent = '16 points possible. Which idea could you explain to a friend?';
   box.append(p);
 }
 
@@ -463,10 +409,6 @@ $('btnGuest').onclick = async () => {
   }
 };
 
-if ($('skinOriginal')) $('skinOriginal').onclick = () => setSkin('basic');
-if ($('skinPremium')) $('skinPremium').onclick = () => setSkin('premium');
-if ($('skinHero')) $('skinHero').onclick = () => setSkin('hero');
-
 /* Entering a room must never depend on the deck write (guests have no saved deck). */
 function syncDeckQuietly() {
   const u = getAuth()?.currentUser;
@@ -494,7 +436,7 @@ $('btnJoin').onclick = async () => {
     });
     attachWatch(joined.roomId);
     syncDeckQuietly();
-    if (joined.pending) $('lobbyStatus') && ($('lobbyStatus').textContent = 'Joined — waiting for host approve…');
+    if (joined.pending) $('lobbyStatus') && ($('lobbyStatus').textContent = 'Joined — waiting for host approval…');
   } catch (e) {
     alert(e.message || String(e));
   }
@@ -637,14 +579,7 @@ $('btnHostNext').onclick = async () => {
 
 async function boot() {
   show('home');
-  applyThemeUI();
-  try {
-    await loadCardArt();
-    artReady = true;
-  } catch (e) {
-    console.warn('[SparkON] card art load failed; falling back to text hand', e);
-    artReady = false;
-  }
+
   try {
     await initialize((user) => setAuthUI(user));
     await whenReady();
@@ -667,5 +602,3 @@ async function boot() {
   }
 }
 boot();
-
-window.addEventListener('sparkon:skinchange',e=>{themePref=e.detail.skin==='original'?'basic':e.detail.skin;applyThemeUI();});

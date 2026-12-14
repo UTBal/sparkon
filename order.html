@@ -1,38 +1,23 @@
-<!doctype html><html lang="en"><head><script src="/skins.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Get the cards · SparkON</title>
-<link rel="icon" href="/icons/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16.png">
-<link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
-<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
-<link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#000000">
-<meta name="application-name" content="SparkON">
-<meta name="apple-mobile-web-app-title" content="SparkON">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="/skins.css"></head><body>
-<header class="top site-header"><div class="in"><span class="logo-lockup"><a class="logo" data-logo-link href="/" aria-label="SparkON™ home">SparkON</a><sup class="tm-mark" aria-hidden="true">™</sup></span><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">Menu</button><nav id="site-nav" aria-label="Main navigation"><a href="/">Discover</a><a href="/math.html">Science</a><a href="/editions.html">The cards</a><a href="/games/">Play together</a><details class="site-more"><summary>Explore</summary><div><a href="/math.html">Mathematics</a><a href="/physics.html">Physics</a><a href="/chemistry.html">Chemistry</a><a href="/biology.html">Biology</a><a href="/timeline.html">Timeline</a><a href="/about.html">About SparkON</a><a href="/print.html">Print cards</a><a href="/order.html">Get the cards</a><a href="/lab-duel.html">Lab Duel</a></div></details><a class="nav-play" href="/games/play.html">Enter a room ↗</a></nav></div></header>
-<main class="wrap"><h1>Get the cards</h1>
-<p class="lead">The website stays free. The cards are what we sell. Orders are posted as a letter within Sweden.</p>
-<p class="note"><b>Demo form.</b> Nothing is sent and no one is charged. Prices and postage are estimates until we have checked real costs.</p>
-<div class="formbox"><form id="f" onsubmit="event.preventDefault();done()">
-<div class="row"><div><b>Starter deck</b><br><span style="color:var(--muted);font-size:15px">20 cards incl. one free rare card, rules and 5 challenges</span></div><div>79 kr</div><input type="number" min="0" max="10" value="1" id="q1" oninput="calc()"></div>
-<div class="row"><div><b>Booster pack</b><br><span style="color:var(--muted);font-size:15px">5 random cards</span></div><div>25 kr</div><input type="number" min="0" max="20" value="0" id="q2" oninput="calc()"></div>
-<div class="row"><div>Postage and packaging (estimate)</div><div></div><div id="post">30 kr</div></div>
-<div class="row" style="border:0"><div><b>Total</b></div><div></div><div id="tot"><b>109 kr</b></div></div>
-<label>Name</label><input required autocomplete="name">
-<label>Email</label><input type="email" required autocomplete="email">
-<label>Postal address</label><textarea rows="3" required autocomplete="street-address"></textarea>
-<label>Payment</label><select><option>Swish (you get our Swish number and an order number by email)</option></select>
-<p style="margin-top:22px"><button>Place order</button></p>
-</form></div>
-<div id="ok" class="note" style="display:none;margin-top:18px"></div>
-<script>
-function calc(){const a=+q1.value||0,b=+q2.value||0,p=(a+b)?30:0;post.textContent=p+' kr';tot.innerHTML='<b>'+(a*79+b*25+p)+' kr</b>';return a*79+b*25+p}
-function done(){const t=calc();ok.style.display='block';ok.innerHTML='<b>Demo only, no order was sent.</b> In the real shop you would now get an order number and pay '+t+' kr by Swish, and the cards would be posted within a few days.'}
-</script></main>
-<footer><div class="in">© 2026 SparkON™. All rights reserved. · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a></div></footer>
-<div class="demo"><span class="demo-icon" aria-hidden="true">♻</span></div>
-<script src="site.js" defer></script>
-<script src="version-switch.js" defer></script>
-</body></html>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Get the cards · SparkON™</title><meta name="description" content="Discover science through collectible cards, short films and games. Explore the SparkON demo for free.">
+<link rel="canonical" href="https://sparkon.cards/order.html"><meta name="theme-color" content="#000000">
+<link rel="icon" href="/icons/icon.svg"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="preload" as="font" type="font/ttf" href="/spark08/manrope.ttf" crossorigin>
+<script src="/skins.js"></script><link rel="stylesheet" href="/spark08/shell.css"><script defer src="/spark08/shell.js"></script><link rel="stylesheet" href="/spark08/site.css"><script src="/spark08/web.js" defer></script>
+</head><body class="s8-web "><a class="skip08" href="#content">Skip to content</a>
+<header class="s8-top"><div class="s8-inner"><a class="brand08" aria-label="SparkON home" href="/"><img src="/spark08/wordmark-gold.svg" width="145" height="24" alt="SparkON™"></a>
+<nav id="s8-nav" aria-label="Main"><a href="/">Home</a><a href="/science.html">Science</a><a href="/editions.html">Cards</a><a href="/films.html">Films</a><a href="/games/">Play</a>
+<details class="explore08"><summary>Explore <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" width="20" height="20" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div><a href="/timeline.html">Timeline</a><a href="/lab-duel.html">Lab Duel</a><a href="/games/collection.html">My deck</a><a href="/print.html">Print cards</a><a href="/sample.html">Free sample</a><a href="/order.html" aria-current="page">Get the cards</a><a href="/about.html">About</a></div></details></nav>
+<a href="/about.html#demo" class="demo08" aria-label="Demo · Work in progress. About this release"><i></i>Demo<span> · Work in progress</span></a>
+<button type="button" class="menu08" aria-expanded="false" aria-controls="s8-nav" aria-label="Open menu"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" width="20" height="20" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h20M2 16h20"/></svg></button>
+</div></header>
+<main id="content"><div class="pagehead08"><div class="over08">Shop demo</div><h1>Get the cards.</h1><p class="introcopy">Try the price calculator. These are estimates in Swedish kronor. No order is sent and no payment is taken.</p></div>
+    <div class="long08"><form id="cost08" class="cost08"><label><span>Starter deck<small>20 cards and 5 challenges · 79 kr</small></span><input type="number" min="0" max="20" required id="deck08" value="1"></label>
+    <label><span>Booster pack<small>5 random cards · 25 kr</small></span><input type="number" min="0" max="20" required id="boost08" value="0"></label>
+    <div>Estimated postage <span id="post08">30 kr</span></div><div>Estimated total <output for="deck08 boost08">109 kr</output></div></form>
+    <p>Try a free round while we work on the physical deck.</p><div class="actions08"><a class="act08" href="/print.html">Print at home <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" width="20" height="20" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="read08" href="/games/">Play online <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" width="20" height="20" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div></main>
+<footer class="s8-foot"><div class="s8-inner"><div><a class="brand08" aria-label="SparkON home" href="/"><img src="/spark08/wordmark-gold.svg" width="145" height="24" alt="SparkON™"></a><p>Demo · Work in progress</p></div>
+<nav aria-label="Footer"><a href="/about.html">About</a><a href="/timeline.html">Timeline</a><a href="/lab-duel.html">Lab Duel</a><a href="/print.html">Print</a><a href="/games/collection.html">My deck</a><a href="https://x.com/SparkONsi">@SparkONsi <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" width="20" height="20" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></nav></div>
+<div class="s8-fine"><span>© 2026 SparkON™. All rights reserved.</span><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></div></footer></body></html>

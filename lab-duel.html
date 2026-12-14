@@ -1,108 +1,37 @@
-<!doctype html><html lang="en"><head><script src="/skins.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lab Duel · SparkON</title>
-<link rel="icon" href="/icons/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16.png">
-<link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
-<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
-<link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#000000">
-<meta name="application-name" content="SparkON">
-<meta name="apple-mobile-web-app-title" content="SparkON">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="/skins.css"></head><body>
-<header class="top site-header"><div class="in"><span class="logo-lockup"><a class="logo" data-logo-link href="/" aria-label="SparkON™ home">SparkON</a><sup class="tm-mark" aria-hidden="true">™</sup></span><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">Menu</button><nav id="site-nav" aria-label="Main navigation"><a href="/">Discover</a><a href="/math.html">Science</a><a href="/editions.html">The cards</a><a href="/games/">Play together</a><details class="site-more"><summary>Explore</summary><div><a href="/math.html">Mathematics</a><a href="/physics.html">Physics</a><a href="/chemistry.html">Chemistry</a><a href="/biology.html">Biology</a><a href="/timeline.html">Timeline</a><a href="/about.html">About SparkON</a><a href="/print.html">Print cards</a><a href="/order.html">Get the cards</a><a href="/lab-duel.html">Lab Duel</a></div></details><a class="nav-play" href="/games/play.html">Enter a room ↗</a></nav></div></header>
-<main class="wrap"><h1>Lab Duel</h1>
-<p class="lead">A card game for 2–4 players where the only way to win is to use the science correctly.</p>
-<div class="panels">
-<div class="panel"><h3>Setup</h3>Shuffle the concept cards. With the small prototype deck (10 cards), deal <b>2 cards each to 4 players</b> (or 3 each for 2–3 players). Put the three challenge cards face down. A larger deck can deal 5 each.</div>
-<div class="panel"><h3>A round</h3>Turn over a challenge: a real situation. On your turn, play a card that solves it, call <b>“Spark on!”</b> and explain why in one sentence. If you can, say a number. If you cannot play, pass or redraw one card from the remaining deck (then discard one) once per turn.</div>
-<div class="panel"><h3>Scoring</h3>Flip the challenge: its back lists the accepted cards. Right card and a sensible explanation: you keep the challenge (1 point; two accepted cards together score 2). With only three challenges in the prototype, <b>highest score after all challenges wins</b>; ties share the win or play a sudden-death rematch challenge if you have more. First to 5 is for a larger reusable challenge deck.</div>
-</div>
-<h2>The first three challenges</h2><div id="stop-the-car" class="panel" style="margin-bottom:18px"><div class="duel">
-<div class="tilt"><div class="flip"><div class="inner"><div><div class="card challenge front"><div class="frame">
-  <div class="kicker"><span>Challenge</span><span>Lab Duel</span></div>
-  <div class="ctext">Stop a car doing 20 m/s within 30 m on a level road.</div>
-  <div class="ask">What braking does it take, and is it possible?</div>
-  <div class="art"><div class="glow"></div><svg viewBox="0 0 100 70" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8 50 h12 l8 -14 h30 l10 14 h16 v10 H8 z" stroke="#1C1C1E" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="26" cy="60" r="6" stroke="#1C1C1E" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="72" cy="60" r="6" stroke="#1C1C1E" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-            <path d="M92 20 v44" stroke="#1C1C1E" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3"/><text x="40" y="20" font-size="10" fill="#1C1C1E" font-family="sans-serif">20 m/s</text></svg></div>
-  <div class="foot">Play a card that solves it and say why in one sentence.</div>
-  <div class="set"><span>SPARKON</span><span>C1</span></div>
-</div></div></div><div><div class="card challenge back"><div class="frame">
-  <div class="head"><div class="name" style="font-size:8.6pt">Accepted answers</div><div class="gem" style="background:linear-gradient(140deg,#FFD60A,#FF9F0A)">C1</div></div>
-  <div class="bar"></div>
-  <div class="body">
-    <div class="answers"><span class="chip" style="background:linear-gradient(140deg,#FFD60A 0%,#FF9F0A 42%,#FF375F 100%)">Newton&#x27;s second law</span><span class="chip" style="background:linear-gradient(140deg,#FFD60A 0%,#FF9F0A 42%,#FF375F 100%)">Energy conservation</span></div>
-    <div class="scan" style="font-size:6.2pt">Two of these together score double.</div>
-    <div><span class="lbl">A winning explanation</span>Braking must remove the car&#x27;s movement energy ½mv² over 30 m, so it needs about 6.7 m/s² of steady braking (F = m · a: about 8 kN for a 1,200 kg car). Tyres give that only with good grip, roughly μ ≥ 0.68: possible on a good dry road, not on ice. Ignores reaction time.</div>
-    <div class="num">a = v² / (2s) = 400 / 60 ≈ 6.7 m/s²</div>
-  </div>
-  <div class="bottom"><div class="scan">Close enough counts: the other players decide if the explanation is right.</div></div>
-</div></div></div></div></div></div>
-<div style="flex:1;min-width:240px"><h3>Stop a car doing 20 m/s within 30 m on a level road.</h3><p>What braking does it take, and is it possible?</p><p class="hint" style="text-align:left">Think first, then flip the card (click, tap, or Enter/Space) — or read the answer below.</p><div class="challenge-readable" id="stop-the-car-answer">
-<p><b>Accepted cards:</b> Newton&#x27;s second law · Energy conservation (together score double).</p>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab Duel · SparkON™</title><meta name="description" content="Discover science through collectible cards, short films and games. Explore the SparkON demo for free.">
+<link rel="canonical" href="https://sparkon.cards/lab-duel.html"><meta name="theme-color" content="#000000">
+<link rel="icon" href="/icons/icon.svg"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="preload" as="font" type="font/ttf" href="/spark08/manrope.ttf" crossorigin>
+<script src="/skins.js"></script><link rel="stylesheet" href="/spark08/shell.css"><script defer src="/spark08/shell.js"></script><link rel="stylesheet" href="/spark08/site.css"><script src="/spark08/web.js" defer></script>
+</head><body class="s8-web "><a class="skip08" href="#content">Skip to content</a>
+<header class="s8-top"><div class="s8-inner"><a class="brand08" aria-label="SparkON home" href="/"><img src="/spark08/wordmark-gold.svg" width="145" height="24" alt="SparkON™"></a>
+<nav id="s8-nav" aria-label="Main"><a href="/">Home</a><a href="/science.html">Science</a><a href="/editions.html">Cards</a><a href="/films.html">Films</a><a href="/games/">Play</a>
+<details class="explore08"><summary>Explore <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" width="20" height="20" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div><a href="/timeline.html">Timeline</a><a href="/lab-duel.html" aria-current="page">Lab Duel</a><a href="/games/collection.html">My deck</a><a href="/print.html">Print cards</a><a href="/sample.html">Free sample</a><a href="/order.html">Get the cards</a><a href="/about.html">About</a></div></details></nav>
+<a href="/about.html#demo" class="demo08" aria-label="Demo · Work in progress. About this release"><i></i>Demo<span> · Work in progress</span></a>
+<button type="button" class="menu08" aria-expanded="false" aria-controls="s8-nav" aria-label="Open menu"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" width="20" height="20" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h20M2 16h20"/></svg></button>
+</div></header>
+<main id="content"><div class="pagehead08"><div class="over08">Tabletop · 2–4 players</div><h1>Lab Duel</h1><p class="introcopy">Read a challenge. Pick the card that solves it and explain your answer.</p></div><div class="long08"><a class="act08" href="/print.html">Print the cards <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" width="20" height="20" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><div class="panels">
+    <div class="panel"><h3>Setup</h3>Shuffle the ten printed cards. Deal three each for two or three players, or two each for four players. Leave the rest face down. Open this page on a phone and keep the solutions closed.</div>
+    <div class="panel"><h3>A round</h3>Read one challenge aloud. Take turns playing a card that solves it. Say “Spark on!” and give a one-sentence explanation. Include a number if you can. If you cannot play, pass or draw one card and discard one, once per turn.</div>
+    <div class="panel"><h3>Scoring</h3>Reveal the solution. Score one point for an accepted card with a sound explanation, or two for both accepted cards together. The highest score after three challenges wins. Tied players share the win.</div></div><h2>Three challenges</h2><article class="duel08" id="stop-the-car"><div class="over08">Challenge 01</div><h3>Stop a car doing 20 m/s within 30 m on a level road.</h3><p>What braking does it take, and is it possible?</p><details><summary>Reveal the solution</summary><div class="challenge-readable" id="stop-the-car-answer">
+<p><b>Accepted cards:</b> Newton's second law · Energy conservation (together score double).</p>
 <p class="lbl">A winning explanation</p>
-<p>Braking must remove the car&#x27;s movement energy ½mv² over 30 m, so it needs about 6.7 m/s² of steady braking (F = m · a: about 8 kN for a 1,200 kg car). Tyres give that only with good grip, roughly μ ≥ 0.68: possible on a good dry road, not on ice. Ignores reaction time.</p>
+<p>Braking must remove the car's movement energy ½mv² over 30 m, so it needs about 6.7 m/s² of steady braking (F = m · a: about 8 kN for a 1,200 kg car). Tyres give that only with good grip, roughly μ ≥ 0.68: possible on a good dry road, not on ice. Ignores reaction time.</p>
 <p><code>a = v² / (2s) = 400 / 60 ≈ 6.7 m/s²</code></p>
-</div></div></div></div><div id="ice-on-a-lake" class="panel" style="margin-bottom:18px"><div class="duel">
-<div class="tilt"><div class="flip"><div class="inner"><div><div class="card challenge front"><div class="frame">
-  <div class="kicker"><span>Challenge</span><span>Lab Duel</span></div>
-  <div class="ctext">Why does ice float on a lake?</div>
-  <div class="ask">Explain it so a friend could predict it.</div>
-  <div class="art"><div class="glow"></div><svg viewBox="0 0 100 70" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 30 q 8 -4 16 0 t 16 0 t 16 0 t 16 0 t 16 0 t 16 0" stroke="#1C1C1E" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-            <rect x="30" y="24" width="40" height="10" stroke="#1C1C1E" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M34 50 q 6 -6 12 0 q -6 6 -12 0 z M46 50 l5 -4 v8 z" stroke="#1C1C1E" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-            <text x="68" y="60" font-size="9" fill="#1C1C1E" font-family="sans-serif">4 °C</text></svg></div>
-  <div class="foot">Play a card that solves it and say why in one sentence.</div>
-  <div class="set"><span>SPARKON</span><span>C2</span></div>
-</div></div></div><div><div class="card challenge back"><div class="frame">
-  <div class="head"><div class="name" style="font-size:8.6pt">Accepted answers</div><div class="gem" style="background:linear-gradient(140deg,#FFD60A,#FF9F0A)">C2</div></div>
-  <div class="bar"></div>
-  <div class="body">
-    <div class="answers"><span class="chip" style="background:linear-gradient(140deg,#7EF2DC 0%,#00C7BE 48%,#30B0C7 100%)">Density</span></div>
-    <div class="scan" style="font-size:6.2pt">Only one card fits this one.</div>
-    <div><span class="lbl">A winning explanation</span>Ice (0.92 g/cm³) is less dense than water (1.00 g/cm³), so it floats. Going deeper: when water freezes, hydrogen bonds between its molecules lock them into an open pattern with more space.</div>
-    <div class="num">0.92 &lt; 1.00 → floats, about 9/10 under water</div>
-  </div>
-  <div class="bottom"><div class="scan">Close enough counts: the other players decide if the explanation is right.</div></div>
-</div></div></div></div></div></div>
-<div style="flex:1;min-width:240px"><h3>Why does ice float on a lake?</h3><p>Explain it so a friend could predict it.</p><p class="hint" style="text-align:left">Think first, then flip the card (click, tap, or Enter/Space) — or read the answer below.</p><div class="challenge-readable" id="ice-on-a-lake-answer">
+</div></details></article><article class="duel08" id="ice-on-a-lake"><div class="over08">Challenge 02</div><h3>Why does ice float on a lake?</h3><p>Explain it so a friend could predict it.</p><details><summary>Reveal the solution</summary><div class="challenge-readable" id="ice-on-a-lake-answer">
 <p><b>Accepted card:</b> Density. The deeper reason (hydrogen bonds) is a bonus, not a second card.</p>
 <p class="lbl">A winning explanation</p>
 <p>Ice (0.92 g/cm³) is less dense than water (1.00 g/cm³), so it floats. Going deeper: when water freezes, hydrogen bonds between its molecules lock them into an open pattern with more space.</p>
 <p><code>0.92 &lt; 1.00 → floats, about 9/10 under water</code></p>
-</div></div></div></div><div id="ladder" class="panel" style="margin-bottom:18px"><div class="duel">
-<div class="tilt"><div class="flip"><div class="inner"><div><div class="card challenge front"><div class="frame">
-  <div class="kicker"><span>Challenge</span><span>Lab Duel</span></div>
-  <div class="ctext">Will a 5 m ladder reach a window 4 m up if its foot must stand 3 m out?</div>
-  <div class="ask">Yes or no, and prove it.</div>
-  <div class="art"><div class="glow"></div><svg viewBox="0 0 100 70" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="4" y1="66" x2="96" y2="66" stroke="#1C1C1E" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="74" y="2" width="22" height="64" stroke="#1C1C1E" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
-            <rect x="78" y="10" width="14" height="10" stroke="#1C1C1E" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-            <line x1="40" y1="66" x2="76" y2="18" stroke="#1C1C1E" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><line x1="46" y1="66" x2="82" y2="18" stroke="#1C1C1E" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-            <text x="48" y="62" font-size="8" fill="#1C1C1E" font-family="sans-serif" opacity="0">.</text>
-            <text x="36" y="38" font-size="9" fill="#1C1C1E" font-family="sans-serif">5 m</text></svg></div>
-  <div class="foot">Play a card that solves it and say why in one sentence.</div>
-  <div class="set"><span>SPARKON</span><span>C3</span></div>
-</div></div></div><div><div class="card challenge back"><div class="frame">
-  <div class="head"><div class="name" style="font-size:8.6pt">Accepted answers</div><div class="gem" style="background:linear-gradient(140deg,#FFD60A,#FF9F0A)">C3</div></div>
-  <div class="bar"></div>
-  <div class="body">
-    <div class="answers"><span class="chip" style="background:linear-gradient(140deg,#64D2FF 0%,#0A84FF 48%,#5E5CE6 100%)">Pythagoras&#x27; theorem</span></div>
-    <div class="scan" style="font-size:6.2pt">Only one card fits this one.</div>
-    <div><span class="lbl">A winning explanation</span>The ladder is the long side: 3² + h² = 5², so h² = 16 and h = 4 m. It reaches exactly to the window sill, with nothing to spare.</div>
-    <div class="num">√(25 − 9) = √16 = 4 m</div>
-  </div>
-  <div class="bottom"><div class="scan">Close enough counts: the other players decide if the explanation is right.</div></div>
-</div></div></div></div></div></div>
-<div style="flex:1;min-width:240px"><h3>Will a 5 m ladder reach a window 4 m up if its foot must stand 3 m out?</h3><p>Yes or no, and prove it.</p><p class="hint" style="text-align:left">Think first, then flip the card (click, tap, or Enter/Space) — or read the answer below.</p><div class="challenge-readable" id="ladder-answer">
-<p><b>Accepted cards:</b> Pythagoras&#x27; theorem only.</p>
+</div></details></article><article class="duel08" id="ladder"><div class="over08">Challenge 03</div><h3>Will a 5 m ladder reach a window 4 m up if its foot must stand 3 m out?</h3><p>Yes or no, and prove it.</p><details><summary>Reveal the solution</summary><div class="challenge-readable" id="ladder-answer">
+<p><b>Accepted cards:</b> Pythagoras' theorem only.</p>
 <p class="lbl">A winning explanation</p>
 <p>The ladder is the long side: 3² + h² = 5², so h² = 16 and h = 4 m. It reaches exactly to the window sill, with nothing to spare.</p>
 <p><code>√(25 − 9) = √16 = 4 m</code></p>
-</div></div></div></div></main>
-<footer><div class="in">© 2026 SparkON™. All rights reserved. · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a></div></footer>
-<div class="demo"><span class="demo-icon" aria-hidden="true">♻</span></div>
-<script src="site.js" defer></script>
-<script src="version-switch.js" defer></script>
-</body></html>
+</div></details></article></div></main>
+<footer class="s8-foot"><div class="s8-inner"><div><a class="brand08" aria-label="SparkON home" href="/"><img src="/spark08/wordmark-gold.svg" width="145" height="24" alt="SparkON™"></a><p>Demo · Work in progress</p></div>
+<nav aria-label="Footer"><a href="/about.html">About</a><a href="/timeline.html">Timeline</a><a href="/lab-duel.html">Lab Duel</a><a href="/print.html">Print</a><a href="/games/collection.html">My deck</a><a href="https://x.com/SparkONsi">@SparkONsi <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" width="20" height="20" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></nav></div>
+<div class="s8-fine"><span>© 2026 SparkON™. All rights reserved.</span><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></div></footer></body></html>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 534 88" fill="none" role="img" aria-label="SparkON™">
+<title>SparkON™</title>
+<g stroke="#DCB565" stroke-linejoin="round" stroke-width="10.3">
+<path d="M55 25C51 16 43 12 31 12C17 12 9 18 9 27C9 37 17 40 32 43C47 46 56 50 56 61C56 71 46 77 32 77C19 77 10 71 7 61"/>
+<path d="M78 81V13H103C118 13 126 21 126 34C126 47 117 55 103 55H78"/>
+<path d="M136 81L164 13H169L197 81M145 61H187" stroke-linejoin="bevel"/>
+<path d="M218 81V13H244C259 13 267 20 267 33C267 45 258 52 245 52H218M244 52L267 79"/>
+<path d="M291 8V81M339 10L292 58M311 38L343 78"/>
+<path d="M373 17.4A32 32 0 1 0 407 17.4M390 7V39" stroke-linecap="round"/>
+<path d="M447 81V13H448L498 76H499V8"/>
+</g><path d="M511 10H519M515 10V19M522 19V10L526.5 16.4L531 10V19" stroke="#DCB565" stroke-width="1.8" stroke-linejoin="round"/></svg>

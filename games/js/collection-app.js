@@ -1,15 +1,15 @@
 import { initialize, whenReady, signIn, signOut, getAuth, initErrorMessage } from './auth.js';
 import {
-  loadOrCreateCollection, watchCollection, loadProfile, setThemePref, openPackPilot,
-  previewTheme, themeAsEdition, guestStarter
+  loadOrCreateCollection, watchCollection, openPackPilot, guestStarter
 } from './deck.js';
-import { loadCardArt, renderCardInstance } from './cards.js';
+import { renderCardInstance } from './game-faces.js';
 import { ensureUserProfile } from './room.js';
 
 const $ = id => document.getElementById(id);
 let cards = [];
-let themePref = sessionStorage.getItem('sparkonScreenSkin') || 'premium';
 let unsub = null;
+let generation = 0;
+const openPack = document.querySelector('.open-pack');
 
 function updateAccountChip(user) {
   const chip = $('accountChip');
@@ -23,78 +23,65 @@ function updateAccountChip(user) {
   }
 }
 
-function applySkin() {
-  const theme = previewTheme(themePref); // basic|premium|hero — preview unlocked tonight
-  document.documentElement.dataset.theme = theme === 'basic' ? 'original' : theme;
-  const logo = theme === 'basic' ? '/games/assets/logo-original.svg' : '/games/assets/logo.svg';
-  if ($('logo')) $('logo').src = logo;
-  $('skinOriginal').setAttribute('aria-pressed', String(theme === 'basic'));
-  $('skinPremium').setAttribute('aria-pressed', String(theme === 'premium'));
-  $('skinHero').setAttribute('aria-pressed', String(theme === 'hero'));
-  $('skinPremium').disabled = false;
-  $('skinHero').disabled = false;
-  $('skinHelp').textContent = theme === 'basic'
-    ? 'Original screen · your cards keep their own editions.'
-    : `${theme === 'hero' ? 'Hero' : 'Premium'} screen · your cards keep their own editions.`;
-}
-
 function render() {
-  applySkin();
   const prem = cards.filter(c => c.edition === 'premium').length;
   const hero = cards.filter(c => c.edition === 'hero').length;
-  $('collectionCount').textContent = `${cards.length} cards · ${prem} Premium · ${hero} Hero · π not in packs`;
+  $('collectionCount').textContent = `${cards.length} cards · ${prem} Premium · ${hero} Hero`;
   const box = $('cards');
   box.replaceChildren();
   cards.slice().reverse().forEach(inst => box.append(renderCardInstance(inst)));
 }
 
 async function bindUser(user) {
+  const current = ++generation;
   if (unsub) { unsub(); unsub = null; }
+  // Never show a previous player's cards while a new account is loading.
+  $('inspect').close();
+  $('reveal').close();
+  $('revealed').replaceChildren();
+  $('inspectFace').replaceChildren();
+  $('cards').replaceChildren();
+  $('collectionCount').textContent = '';
+  cards = [];
   updateAccountChip(user);
-  if (!user) {
+  openPack.disabled = true;
+  $('authStatus').removeAttribute('data-status');
+  if (!user || user.isAnonymous) {
     cards = guestStarter();
-    themePref = sessionStorage.getItem('sparkonScreenSkin') || 'premium';
-    $('authStatus').textContent = 'Guest deck (temporary). Sign in to save across devices.';
-    render();
-    return;
-  }
-  if (user.isAnonymous) {
-    cards = guestStarter();
-    themePref = sessionStorage.getItem('sparkonScreenSkin') || 'premium';
-    $('authStatus').textContent = 'Guest · deck will not sync across devices.';
+    $('authStatus').textContent = 'Your guest deck is temporary. Sign in to open packs and save cards.';
     render();
     return;
   }
   $('authStatus').textContent = 'Loading your collection…';
-  await ensureUserProfile(user);
-  await loadOrCreateCollection(user.uid);
-  const profile = await loadProfile(user.uid);
-  themePref = sessionStorage.getItem('sparkonScreenSkin') || 'premium';
-  unsub = await watchCollection(user.uid, (list) => {
-    cards = list;
-    $('authStatus').textContent = 'Saved to your Google account (Firestore · not Drive).';
-    render();
-  }, (err) => {
+  function onError(err) {
+    if (current !== generation) return;
+    $('authStatus').dataset.status = 'negative';
     $('authStatus').textContent = 'Collection sync error: ' + err.message;
-  });
+  }
+  try {
+    await ensureUserProfile(user);
+    if (current !== generation) return;
+    await loadOrCreateCollection(user.uid);
+    if (current !== generation) return;
+    const stop = await watchCollection(user.uid, (list) => {
+      if (current !== generation) return;
+      cards = list;
+      $('authStatus').removeAttribute('data-status');
+      $('authStatus').textContent = 'Your deck syncs across devices with Google sign-in.';
+      render();
+    }, onError);
+    if (current !== generation) { stop?.(); return; }
+    unsub = stop;
+    openPack.disabled = false;
+  } catch (error) {
+    onError(error);
+  }
 }
 
 $('btnSignIn').onclick = async () => {
   try { await signIn(); } catch (e) { $('authStatus').textContent = e.message || initErrorMessage(e); }
 };
 $('btnSignOut').onclick = () => signOut();
-
-async function setSkin(pref) {
-  themePref = pref;
-  window.SparkONSkin?.set(pref);
-  sessionStorage.setItem('sparkonScreenSkin', pref);
-  const u = getAuth()?.currentUser;
-  if (u && !u.isAnonymous) await setThemePref(u.uid, pref);
-  render();
-}
-$('skinOriginal').onclick = () => setSkin('basic');
-$('skinPremium').onclick = () => setSkin('premium');
-$('skinHero').onclick = () => setSkin('hero');
 
 document.querySelectorAll('.open-pack').forEach(btn => {
   btn.onclick = async () => {
@@ -103,23 +90,27 @@ document.querySelectorAll('.open-pack').forEach(btn => {
       $('authStatus').textContent = 'Sign in with Google to open packs into a saved collection.';
       return;
     }
+    btn.disabled = true;
+    const current = generation;
     try {
       const kind = btn.dataset.pack || 'mixed';
       const granted = await openPackPilot(u.uid, kind);
+      if (current !== generation) return;
       $('revealTitle').textContent = 'Mixed pack opened';
-      $('revealMsg').textContent = 'Provisional client RNG · cosmetics only · no π. Same science either way. Stakes later.';
+      $('revealMsg').textContent = 'Five new cards have joined your deck. Every edition scores the same.';
       const box = $('revealed');
       box.replaceChildren();
       granted.forEach(g => box.append(renderCardInstance(g)));
       $('reveal').showModal();
     } catch (e) {
-      alert(e.message);
+      if (current === generation) alert(e.message);
+    } finally {
+      if (current === generation) btn.disabled = false;
     }
   };
 });
 
 async function boot() {
-  await loadCardArt();
   try {
     await initialize(user => {
       const signed = !!(user && !user.isAnonymous);
@@ -130,11 +121,10 @@ async function boot() {
     await whenReady();
   } catch (e) {
     $('authStatus').textContent = initErrorMessage(e);
+    $('authStatus').dataset.status = 'negative';
     updateAccountChip(null);
     cards = guestStarter();
     render();
   }
 }
 boot();
-
-window.addEventListener('sparkon:skinchange',e=>{themePref=e.detail.skin==='original'?'basic':e.detail.skin;applySkin();});

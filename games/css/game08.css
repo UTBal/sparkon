@@ -1,0 +1,388 @@
+/* Game screens share the site shell. Edition artwork stays on the cards. */
+body[data-game] {
+  --game-edge: #38383c;
+  --game-panel: #101012;
+  --game-muted: #c3c3c5;
+  --game-accent: var(--gold, #dcb565);
+  --game-gutter: clamp(18px, 4.8vw, 68px);
+  color: var(--paper, #f5f5f3);
+  color-scheme: dark;
+  font: 400 17px/1.5 var(--body, "DM Sans", sans-serif);
+  min-height: 100dvh;
+}
+[data-game] *, [data-game] *::before, [data-game] *::after {box-sizing: border-box}
+[data-game] :where(main, .game-actions, .reconnecting) {
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+[data-game] :where(main, .game-actions) :is(a, button, summary, input):focus-visible {
+  outline: 2px solid white;
+  outline-offset: 4px;
+}
+[data-game] main.wrap, [data-game] .game-actions, [data-game] .hub-main {
+  width: min(calc(100% - 2 * var(--game-gutter)), var(--game-width, 920px));
+  margin-inline: auto;
+  max-width: none;
+}
+[data-game] main.wrap {padding: clamp(26px, 4vw, 56px) 0 72px}
+[data-game=hub], [data-game=collection] {--game-width: 1180px}
+[data-game=host] {--game-width: 660px}
+[data-game=tv] {--game-width: 1540px}
+[data-game] main :is(h1, h2) {
+  font-family: var(--display, "Manrope", sans-serif);
+  font-weight: 640;
+  color: var(--paper, #f5f5f3);
+  text-wrap: balance;
+}
+[data-game] main h1 {
+  font-size: clamp(36px, 4.7vw, 62px);
+  letter-spacing: -.048em;
+  line-height: 1.09;
+  margin: 0 0 14px;
+}
+[data-game] main h2 {font-size: clamp(19px, 1.7vw, 23px); line-height: 1.3; letter-spacing: -.025em; margin: 24px 0 12px}
+[data-game] main p {margin: 0 0 13px}
+[data-game] main :is(.badge, .muted), [data-game] .game-actions, [data-game] .hub-ways p,
+[data-game] main .demo-note, [data-game] main details p {color: var(--game-muted)}
+[data-game] main .demo-note {font-size: 14px; margin: 28px 0 0; max-width: 62ch}
+[data-game] main .badge, [data-game] .game-actions .badge {
+  font-size: 12px;
+  letter-spacing: .155em;
+  line-height: 1.5;
+  font-weight: 660;
+  color: var(--game-accent);
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+[data-game] .game-actions .badge {margin: 0}
+[data-game] main a {color: var(--game-accent); text-underline-offset: .18em}
+[data-game] :where(main, .game-actions) :is(button, .btn, input) {
+  font: inherit;
+  color: inherit;
+  min-height: 48px;
+  padding: 11px 17px;
+  border: 1px solid #55555a;
+  border-radius: 12px;
+  background-color: #101012;
+  transition: background-color .15s, color .15s, border-color .15s;
+}
+[data-game] :where(main, .game-actions) :is(button, .btn) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  touch-action: manipulation;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 620;
+  letter-spacing: -.012em;
+  line-height: 1.3;
+  text-align: center;
+}
+[data-game] :where(main, .game-actions) :is(button:enabled,.btn):hover {background: #1e1f23; border-color: var(--game-accent)}
+[data-game] main :is(button, .btn).primary {color: #16171a; background: var(--game-accent); border-color: transparent}
+[data-game] main :is(button:enabled, .btn).primary:hover {color: #16171a; background: #efcc87}
+[data-game] main button:disabled {opacity: .55; cursor: default}
+[data-game] main .block {width: 100%}
+[data-game] main .actions {display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 14px 0}
+[data-game] main label, [data-game] .room-actions p {display: block; font-size: 15px; font-weight: 580; margin: 0 0 8px}
+[data-game] main label span {font-weight: 400}
+[data-game] main input {width: 100%; min-width: 0; border-radius: 9px; height: 50px; color: #fff}
+[data-game] main input::placeholder {color: #99999f}
+[data-game] .actions input {flex: 1}
+[data-game] main :is(#joinCode, #tvCode, #tvCodePlay) {letter-spacing: .14em; text-transform: uppercase}
+[data-game] main .panel {
+  background: var(--game-panel);
+  padding: clamp(16px, 2.2vw, 24px);
+  border: 1px solid var(--game-edge);
+  border-radius: 16px;
+  margin: 16px 0;
+}
+[data-game] main .panel > :first-child {margin-top: 0}
+[data-game] main .panel > :last-child {margin-bottom: 0}
+[data-game] main summary {cursor: pointer; line-height: 1.35; font-weight: 560; min-height: 44px; padding-block: 10px; color: var(--paper, #f5f5f3)}
+[data-game] main summary::marker {color: var(--game-accent)}
+[data-game] main details p {font-size: 16px; max-width: 66ch; margin: 10px 0 16px}
+[data-game] .hide, [data-game] [hidden] {display: none !important}
+
+/* Hub */
+[data-game] .hub-intro {
+  display: grid;
+  grid-template-columns: 1fr .95fr;
+  align-items: center;
+  gap: 4%;
+  padding: clamp(65px, 7vw, 100px) 0 clamp(60px, 7vw, 108px);
+}
+[data-game] .hub-intro h1 {font-size: clamp(52px,6vw,84px); line-height: 1.14; letter-spacing: -.058em}
+[data-game] .hub-intro h1 span, [data-game] .hub-ways h2 span {color: var(--game-accent)}
+[data-game] .hub-intro .lead {max-width: 42ch; margin: 22px 0 33px; color: var(--game-muted); font-size: clamp(17px,1.6vw,21px); line-height: 1.53}
+[data-game] .hub-intro .actions {margin: 0; gap: 12px}
+[data-game] .hub-intro .btn {padding-inline: 23px; border-radius: 100px; min-height: 52px}
+[data-game] .hub-fan {
+  display: grid;
+  width: min(100%, 570px);
+  aspect-ratio: 1.39;
+  place-items: center;
+  align-self: center;
+  isolation: isolate;
+}
+[data-game] .hub-fan .game-face {
+  grid-area: 1/1;
+  width: 46%;
+  box-shadow: 0 21px 48px #000d, 0 1px 4px #000d;
+  transition: translate .36s var(--ease,ease-out), rotate .36s var(--ease,ease-out);
+}
+[data-game] .hub-fan .game-face:nth-child(1) {rotate: -14deg; translate: -50% 2%}
+[data-game] .hub-fan .game-face:nth-child(2) {rotate: 14deg; translate: 50% 2%}
+[data-game] .hub-fan .game-face:nth-child(3) {translate: 0 -3%}
+@media(hover:hover) {
+  [data-game] .hub-fan:hover .game-face:nth-child(1) {translate: -58% 1%; rotate: -16deg}
+  [data-game] .hub-fan:hover .game-face:nth-child(2) {translate: 58% 1%; rotate: 16deg}
+  [data-game] .hub-fan:hover .game-face:nth-child(3) {translate: 0 -6%}
+}
+[data-game] .hub-ways {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  border-block: 1px solid var(--game-edge);
+  gap: 7%;
+  padding-block: 36px;
+}
+[data-game] .hub-ways a {display: block; text-decoration: none; color: inherit}
+[data-game] .hub-ways h2 {font-size: clamp(23px,2vw,28px); margin: 14px 0 8px}
+[data-game] .hub-ways h2 span {font-size: .72em; display: inline-block; margin-left: 3px; transition: translate .2s}
+[data-game] .hub-ways a:hover h2 span {translate: 3px -3px}
+[data-game] .hub-ways svg {width: 32px; height: 32px; fill: none; stroke: var(--game-accent); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round}
+[data-game] .hub-ways p {font-size: 16px; margin: 0}
+[data-game] .hub-faq {margin: 34px 0 55px}
+[data-game] .hub-faq details {padding: 4px 0}
+
+/* Guest, sign-in and room setup */
+[data-game] .game-actions, [data-game] .game-actions nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 14px;
+}
+[data-game] .game-actions {justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--game-edge)}
+[data-game] .game-actions nav {flex: auto; justify-content: end; gap: 14px}
+[data-game] .game-actions :is(button,.btn) {font-size: 14px; min-height: 42px; padding: 7px 13px; border-radius: 99px; background: transparent; color: var(--game-muted); border-color: var(--game-edge)}
+[data-game] .account-chip {overflow: hidden; text-overflow: ellipsis; max-width: min(32vw,315px); white-space: nowrap; margin-right: auto; color: var(--game-muted)}
+[data-game] #authStatus {font-size: 15px; margin-bottom: 18px}
+[data-game] #authStatus[data-status=negative] {color: var(--negative, #ff453a)}
+[data-game] #authStatus:empty {display: none}
+[data-game] .identity, [data-game] .room-actions {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: clamp(20px, 4vw, 54px);
+  margin-top: 26px;
+}
+[data-game] .room-actions {align-items: end; padding-top: 27px; border-top: 1px solid var(--game-edge)}
+[data-game] .room-actions .actions {margin: 0}
+[data-game] .room-actions button {height: 50px}
+[data-game] main .guest-only {padding: 0; background: transparent; color: var(--game-accent); border: none; margin-top: 10px}
+[data-game] main .guest-only:enabled:hover {background: none; text-decoration: underline; text-underline-offset: 4px}
+[data-game] .invite {display: flex; align-items: center; gap: 20px; flex-wrap: wrap; margin: 0 0 20px}
+[data-game] .invite .badge {margin: 0}
+[data-game] #roomCodeLabel {letter-spacing: .12em; font: 640 clamp(28px,4.4vw,52px)/1.3 var(--display,sans-serif); color: var(--game-accent)}
+[data-game] #playerSlots {display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px}
+[data-game] .slot {display: grid; align-content: center; border: 1px dashed var(--game-edge); border-radius: 13px; padding: 15px; min-height: 79px; font-size: 15px}
+[data-game] .slot.filled {background: var(--game-panel); border-style: solid}
+[data-game] .nick {font-size: 19px; font-weight: 640}
+[data-game] .meta {color: var(--game-muted); font-size: 14px}
+[data-game] .status-dot {display: inline-block; width: 8px; height: 8px; margin-right: 9px; border-radius: 50%; background: #85858a; vertical-align: middle}
+[data-game] .status-dot.on {background: var(--positive, #30d158)}
+[data-game] #pendingJoiners .slot {margin: 8px 0; grid-template-columns: 1fr auto; align-items: center}
+[data-game] #pendingJoiners .slot .meta {grid-column: 1}
+[data-game] #pendingJoiners .slot button {grid-column: 2; grid-row: 1/3}
+[data-game] .tv-pairing p {font-size: 15px}
+[data-game] #hostPair .actions {margin-bottom: 0; max-width: 360px}
+[data-game] .reconnecting {position: fixed; bottom: 25px; left: 50%; translate: -50% 0; background: var(--caution, #ffb800); color: #000; border-radius: 28px; font-weight: 640; padding: 11px 19px; z-index: 10}
+
+/* Cards. 63 x 88 mm with motion and a soft moving specular highlight. */
+[data-game] .game-face {
+  display: block;
+  position: relative;
+  aspect-ratio: 63/88;
+  width: 100%;
+  border-radius: 5% / 3.58%;
+  transform: perspective(830px) rotateX(0) rotateY(0);
+  transition: transform .24s ease-out;
+}
+[data-game] .game-face img {width: 100%; height: 100%; border-radius: inherit; display: block; object-fit: contain}
+[data-game] .game-face::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at var(--gx) var(--gy), #fff6, transparent 46%), linear-gradient(120deg, transparent, #fff1, transparent);
+  mix-blend-mode: screen;
+  border-radius: inherit;
+  transition: opacity 160ms;
+}
+[data-game] .game-face.lit {transform: perspective(830px) rotateX(var(--grx)) rotateY(var(--gry)); transition: transform 65ms linear}
+[data-game] .game-face.lit::after {opacity: .88}
+[data-game] .face-fallback {height: 100%; padding: 12px; border: 1px solid var(--game-edge); display: grid; place-items: center; border-radius: inherit}
+[data-game] .card-grid {display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 30px clamp(15px,2vw,25px); margin-top: 22px}
+[data-game] .deck-item {margin: 0; min-width: 0}
+[data-game] main button.inspect-face, [data-game] main button.inspect-face:enabled:hover {display: block; width: 100%; padding: 0; border: 0; border-radius: 5% / 3.58%; background: none; touch-action: pan-y}
+[data-game] dialog#inspect {background: #0b0b0c; color: var(--paper,white); width: min(92vw, 460px); padding: 24px; max-height: 92dvh; border-radius: 20px; border: 1px solid var(--game-edge)}
+[data-game] dialog#inspect::backdrop {background: #000c; backdrop-filter: blur(12px)}
+[data-game] #inspect .game-face {width: min(100%, 35dvh); margin: 0 auto 20px}
+[data-game] #inspect h2 {margin-top: 0}
+[data-game] #inspect p {font-size: 16px}
+[data-game] .deck-item figcaption {display: flex; flex-direction: column; gap: 2px; font-size: 15px; line-height: 1.3; margin-top: 12px}
+[data-game] .deck-item figcaption span {font-size: 13px; color: var(--game-muted)}
+[data-game] .deck-heading {display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px}
+[data-game] .pack-info {border-block: 1px solid var(--game-edge); margin: 16px 0 22px; padding: 5px 0}
+[data-game] .pack-info summary {font-size: 16px}
+[data-game] #collectionCount {font-size: 14px}
+[data-game] dialog#reveal {
+  width: min(1030px, 94vw);
+  padding: clamp(20px, 3vw, 40px);
+  border: 1px solid var(--game-edge);
+  background: #0a0a0b;
+  border-radius: 20px;
+  color: var(--paper,white);
+}
+[data-game] dialog#reveal::backdrop {background: #000b; backdrop-filter: blur(10px)}
+[data-game] #reveal h2 {margin-top: 0}
+[data-game] #revealed {grid-template-columns: repeat(5,minmax(0,1fr)); margin-bottom: 24px}
+[data-game] #revealed .deck-item {animation: pack-rise .4s ease-out both}
+[data-game] #revealed .deck-item:nth-child(2) {animation-delay: .1s}
+[data-game] #revealed .deck-item:nth-child(3) {animation-delay: .2s}
+[data-game] #revealed .deck-item:nth-child(4) {animation-delay: .3s}
+[data-game] #revealed .deck-item:nth-child(5) {animation-delay: .4s}
+@keyframes pack-rise {
+  from {opacity: 0; transform: translateY(14px) rotateY(-28deg)}
+  to {opacity: 1; transform: none}
+}
+
+/* The hand, answer and reveal share a layout in practice and live play. */
+[data-game] .hand-cards {display: grid; gap: clamp(8px,1.4vw,20px); grid-template-columns: repeat(4,minmax(0,1fr))}
+[data-game] main .hand-pick {
+  align-items: center;
+  flex-direction: column;
+  justify-content: flex-start;
+  background: transparent;
+  min-width: 0;
+  gap: 10px;
+  padding: 7px 7px 10px;
+  border: 1px solid transparent;
+  touch-action: pan-y;
+}
+[data-game] main .hand-pick .game-face {max-width: 144px}
+[data-game] .hand-caption {font-size: 14px; font-weight: 520; color: var(--paper, #f5f5f3)}
+[data-game] main button[aria-pressed="true"] {border-color: var(--game-accent); background: #1c1912; box-shadow: inset 0 0 0 1px var(--game-accent)}
+[data-game] main button[aria-pressed="true"] .hand-caption {color: var(--game-accent)}
+[data-game] main button[aria-pressed="true"] .hand-caption::before {content: '✓ '}
+[data-game] #rule {font-size: 16px}
+[data-game] #rule p {margin: 3px 0}
+[data-game] #rule .muted {font-size: 14px}
+[data-game] .options {display: grid; gap: 10px; grid-template-columns: repeat(3,minmax(0,1fr)); margin: 16px 0}
+[data-game] .options button[aria-pressed="true"]::before {content: '✓'; color: var(--game-accent)}
+[data-game] #score {margin-top: 16px}
+[data-game] :is(#progress,#roundBadge) {font-size: 13px}
+[data-game] main .spark-on {color: var(--positive,#30d158)}
+[data-game] main .missed {color: var(--negative,#ff453a)}
+[data-game] main .partial {color: var(--caution,#ffb800)}
+[data-game] section#reveal, [data-game] #revealPanel {display: flow-root; scroll-margin: 10vh}
+[data-game] section#reveal .game-face {width: clamp(120px,24%,218px); float: right; margin-left: 22px}
+[data-game] section#reveal strong {display: block; margin-bottom: 13px}
+[data-game] .reveal-card {max-width: 200px; margin: 24px auto}
+[data-game] .score-table {width: 100%; border-collapse: collapse}
+[data-game] .score-table :is(th, td) {text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--game-edge)}
+[data-game] .score-table :is(th, td):last-child {text-align: right; font-weight: 640; color: var(--game-accent)}
+
+/* TV pairing and read-only board */
+[data-game=tv] #pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6%;
+  align-items: center;
+  min-height: 56vh;
+}
+[data-game=tv] #pair > div:last-child {text-align: center}
+[data-game=tv] #pair h1 {font-size: clamp(46px,5.2vw,90px)}
+[data-game=tv] #pair p:not(.badge) {font-size: clamp(18px,1.7vw,32px); color: var(--game-muted)}
+[data-game=tv] #pair #pairStatus[data-status=negative] {color: var(--negative,#ff453a)}
+[data-game=tv] .big-code {font-size: clamp(68px,11vw,196px); font-weight: 540; letter-spacing: .08em; line-height: 1.2; color: var(--game-accent); margin-bottom: 8px}
+[data-game=tv] #board {font-size: clamp(19px,1.9vw,35px)}
+[data-game=tv] #phaseBadge {font-size: clamp(14px,1.4vw,26px)}
+[data-game=tv] #board > h1 {font-size: clamp(42px,4vw,75px)}
+[data-game=tv] #board :is(#prompt,#scores):empty {display: none}
+[data-game=tv] #board #prompt {font-size: clamp(24px,2.8vw,56px); max-width: 44ch}
+[data-game=tv] #extra {margin-top: 20px}
+[data-game=tv] #extra ul {display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); list-style: none; margin: 0; padding: 0; gap: 20px}
+[data-game=tv] #extra li {padding: .7em; background: #18191a; border-radius: 10px}
+[data-game=tv] #extra:empty {display: none}
+[data-game=tv] .tv-reveal-card {width: clamp(110px,13vw,230px); float: right; margin-left: 16px}
+[data-game=tv] #extra:has(.tv-reveal-card) {display: flow-root}
+[data-game=tv] #board:has(#extra .tv-reveal-card) {display: grid; grid-template-columns: 1.8fr 1fr; column-gap: clamp(20px,3vw,46px)}
+[data-game=tv] #board :is(h1,#phaseBadge) {grid-column: 1/-1}
+[data-game=tv] #scores {font-size: clamp(17px,1.6vw,30px)}
+[data-game=tv] #scores tr:first-child td {font-weight: 650}
+[data-game=tv] #scores td:first-child {overflow-wrap: anywhere}
+[data-game=tv] #board:has(#extra .tv-reveal-card) #extra {font-size: clamp(18px,1.55vw,28px); margin: 0}
+[data-game=tv] #extra:has(.tv-reveal-card) .tv-reveal-card {float: none; margin: 0 auto 10px}
+@media(min-width:851px){
+  [data-game=tv] main.wrap {padding-block: clamp(18px,3.5vh,40px)}
+  [data-game=tv] #board:has(#extra .tv-reveal-card) #extra {display: grid; grid-template-columns: auto 1fr; column-gap: 1.6vw; align-content: center; align-items: center}
+  [data-game=tv] #extra:has(.tv-reveal-card) .tv-reveal-card {grid-area: 1/1/4/2; margin: 0}
+  [data-game=tv] #extra:has(.tv-reveal-card) p {grid-column: 2}
+  [data-game=tv] #scores :is(td,th) {padding-block: clamp(5px,1vh,10px)}
+}
+@media(max-width:850px) {
+  [data-game] .hub-intro {grid-template-columns: 1fr; text-align: center; gap: 40px; padding: 46px 0 34px}
+  [data-game] .hub-intro .lead {margin: 15px auto 24px}
+  [data-game] .hub-intro .actions {justify-content: center}
+  [data-game] .hub-fan {width: min(78vw,370px); margin: 0 auto}
+  [data-game] .hub-ways {gap: 4%}
+  [data-game] #revealed {grid-template-columns: repeat(3,minmax(0,1fr))}
+  [data-game=tv] :is(#pair,#board:has(#extra .tv-reveal-card)) {display: block; min-height: auto}
+  [data-game=tv] #pair > div:last-child {text-align: left; margin-top: 32px}
+  [data-game=tv] .big-code {font-size: clamp(66px,19vw,128px)}
+}
+@media(max-width:660px) {
+  [data-game] .hub-intro h1 {font-size: clamp(40px, 11.5vw, 62px)}
+  [data-game] .hub-intro .lead {font-size: 17px; max-width: 34ch}
+  [data-game] .hub-ways {grid-template-columns: 1fr; gap: 25px; padding: 28px 0}
+  [data-game] .hub-ways a {display: grid; grid-template-columns: 36px 1fr; gap: 6px 13px}
+  [data-game] .hub-ways svg {grid-row: span 2}
+  [data-game] .hub-ways h2 {margin: 0; font-size: 21px}
+  [data-game] .hub-ways p {font-size: 15px}
+  [data-game] .hub-intro .btn {min-height: 48px; font-size: 15px; padding-inline: 15px}
+  [data-game] .hub-faq {margin: 22px 0}
+  [data-game] .game-actions nav {gap: 7px}
+  [data-game] .game-actions :is(button,.btn) {padding-inline: 11px}
+  [data-game] .identity, [data-game] .room-actions {grid-template-columns: 1fr; gap: 16px; margin-top: 20px}
+  [data-game] .room-actions {padding-top: 20px}
+  [data-game] #playerSlots, [data-game] #revealed, [data-game] .card-grid, [data-game=tv] #extra ul {grid-template-columns: repeat(2,minmax(0,1fr))}
+  [data-game] .hand-cards {gap: 6px}
+  [data-game] main .hand-pick {padding: 3px 3px 7px; border-radius: 8px}
+  [data-game] .hand-caption {font-size: 12px; line-height: 1.25}
+  [data-game] .options {grid-template-columns: 1fr}
+  [data-game] section#reveal .game-face {margin: 0 auto 20px; float: none; width: min(66%,210px)}
+  [data-game] main .badge {margin-bottom: 8px}
+  [data-game] .slot {padding: 12px}
+  [data-game] .nick {font-size: 16px}
+  [data-game] .invite {gap: 12px}
+}
+@media(max-width:395px) {
+  [data-game] .hub-intro .actions .btn {width: 100%}
+  [data-game] .account-chip {max-width: 27vw}
+}
+@media(max-width:350px) {
+  [data-game] .hand-cards {grid-template-columns: repeat(2,minmax(0,1fr))}
+  [data-game] main .hand-pick .game-face {max-width: 95px}
+  [data-game] .account-chip {max-width: 23vw}
+}
+@media(prefers-reduced-motion:reduce) {
+  [data-game] main *, [data-game] main *::after {animation: none !important; transition: none !important}
+  [data-game] .hub-fan:hover .game-face:nth-child(1) {translate: -50% 2%; rotate: -14deg}
+  [data-game] .hub-fan:hover .game-face:nth-child(2) {translate: 50% 2%; rotate: 14deg}
+  [data-game] .hub-fan:hover .game-face:nth-child(3) {translate: 0 -3%}
+}
+

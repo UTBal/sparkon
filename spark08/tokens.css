@@ -1,0 +1,49 @@
+:root{
+ --chemistry-on-yellow:#16171A;
+ --end-plate-guard:22.222222%;
+ /* On a dark surface, pair every status colour with its symbol and a visible label. */
+ --negative:#FF453A; /* × No fit */
+ --positive:#30D158; /* ✓ Confirmed */
+ --caution:#FFB800; /* ! Time running low */
+ --info:#F5F5F3; /* i Round 3 of 5 */
+ --question:#DCB565; /* ? Still open */
+
+ --space:#000000;
+ --paper:#F5F5F3;
+ --gold:#DCB565;
+ --silver:#C3C3C5;
+ --graphite:#26282B;
+ --ink:#16171A;
+ --bronze:#815611;
+ --muted:#53555A;
+ --rule:#38383C;
+ --focus:#FFFFFF;
+ --error:#FF453A;
+ --success:#30D158;
+ --copper:#F28A36;
+ --ice:#39A8D2;
+ --steel:#A9B7BF;
+ --signal:#FFB800;
+ --biology-primary:#00B43C; --biology:linear-gradient(140deg,#3DD741,#00B43C 48%,#006C2B); --biology-ink:#075F25;
+ --physics-primary:#CB0D00; --physics:linear-gradient(140deg,#FF2917,#CB0D00 48%,#830800); --physics-ink:#A70E06;
+ --math-primary:#0000FF; --math:linear-gradient(140deg,#2677FF,#0000FF 48%,#06109A); --math-ink:#122CAB;
+ --chemistry-primary:#FFCB00; --chemistry:linear-gradient(140deg,#FFE61B,#FFCB00 48%,#F88700); --chemistry-ink:#854500;
+ --time-focus:0ms;
+ --time-press:120ms;
+ --time-select:180ms;
+ --time-cardReturn:240ms;
+ --time-cardTurn:420ms;
+ --time-caption:320ms;
+ --time-shot:480ms;
+ --time-reveal:720ms;
+ --time-holdMin:2000ms;
+ --time-tray:1000ms;
+ --display:Manrope,"Helvetica Neue",Arial,sans-serif; --body:"DM Sans","Helvetica Neue",Arial,sans-serif; --ease:cubic-bezier(.22,1,.36,1);
+}
+
+/* Set the icon and its text label in the same colour. */
+[data-status="negative"]{ color:var(--negative); background-color:var(--space); }
+[data-status="positive"]{ color:var(--positive); background-color:var(--space); }
+[data-status="caution"]{ color:var(--caution); background-color:var(--space); }
+[data-status="info"]{ color:var(--info); background-color:var(--space); }
+[data-status="question"]{ color:var(--question); background-color:var(--space); }

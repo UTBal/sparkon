@@ -3,11 +3,11 @@ import {
   registerDisplayPairing, watchDisplayPairing, watchRoom,
   loadDisplayBind, saveDisplayBind, touchDisplay
 } from './room.js';
-import { loadCardArt, renderCardInstance } from './cards.js';
+import { renderCardInstance } from './game-faces.js';
 
 const $ = id => document.getElementById(id);
 let pack = null;
-let artReady = false;
+
 let unsubRoom = null;
 let heartbeatTimer = null;
 
@@ -24,7 +24,7 @@ function showBoard(room, members, answers) {
   $('pair').classList.add('hide');
   $('board').classList.remove('hide');
   const phase = room.phase;
-  $('phaseBadge').textContent = `Room ${room.code} · ${phase} · rev ${room.revision}`;
+  $('phaseBadge').textContent = `Room ${room.code} · ${phase}`;
   $('conn').textContent = 'Live';
   const cards = cardMap();
   const round = pack.rounds.find(r => r.id === room.roundId);
@@ -63,7 +63,10 @@ function showBoard(room, members, answers) {
     $('prompt').textContent = '';
     if (rev.correctConcept && cards[rev.correctConcept]) {
       const p = document.createElement('p');
-      p.innerHTML = `<strong>${cards[rev.correctConcept].title}</strong> · option ${rev.correctOption}`;
+      const correct = round?.options.find(option => option.id === rev.correctOption);
+      const concept = document.createElement('strong');
+      concept.textContent = cards[rev.correctConcept].title;
+      p.append(concept, ' · ' + (correct?.text || rev.correctOption));
       extra.append(p);
     }
     if (rev.explanation) {
@@ -71,7 +74,7 @@ function showBoard(room, members, answers) {
       e.textContent = rev.explanation;
       extra.append(e);
     }
-    if (artReady && rev.correctConcept) {
+    if (rev.correctConcept) {
       const wrap = document.createElement('div');
       wrap.className = 'tv-reveal-card';
       wrap.append(renderCardInstance({
@@ -84,7 +87,7 @@ function showBoard(room, members, answers) {
     if (round?.discussion) {
       const d = document.createElement('p');
       d.className = 'muted';
-      d.textContent = 'Explain-it (not scored): ' + round.discussion;
+      d.textContent = round.discussion;
       extra.append(d);
     }
     if (phase === 'scores' || room.scores) {
@@ -184,7 +187,6 @@ async function boot() {
     await whenReady();
     await ensureSignedIn();
     await loadPack();
-    try { await loadCardArt(); artReady = true; } catch { artReady = false; }
 
     const bind = loadDisplayBind();
     const user = (await ensureSignedIn());
@@ -200,7 +202,8 @@ async function boot() {
     await startPairingFlow();
   } catch (e) {
     $('pairStatus').textContent = initErrorMessage(e) || e.message;
-    $('conn').textContent = 'Error';
+    $('conn').textContent = 'Unable to connect';
+    $('pairStatus').dataset.status = 'negative';
   }
 }
 boot();

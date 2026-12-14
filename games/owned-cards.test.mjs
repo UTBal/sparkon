@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {ownedCardFor} from './games/js/owned-cards.mjs';
+import {ownedCardFor} from './js/owned-cards.mjs';
 const cards=Object.freeze([
  Object.freeze({instanceId:'a',conceptId:'gold',edition:'standard'}),
  Object.freeze({instanceId:'b',conceptId:'gold',edition:'premium'}),
