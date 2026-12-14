@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 70">
+ <g fill="none" stroke="white" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 29V13H36L39 7L44 19L49 7L54 19L59 7L62 13H86V55H14V37 M6 29H22 M10 37H18"/>
+   <path fill="white" stroke="none" d="M45 55l8 -4v8z"/>
+   <text stroke="none" fill="white" font-family="Arial,sans-serif" text-anchor="middle" x="49" y="34" font-size="10">R</text><text stroke="none" fill="white" font-family="Arial,sans-serif" text-anchor="middle" x="25" y="27" font-size="6">+</text><text stroke="none" fill="white" font-family="Arial,sans-serif" text-anchor="middle" x="25" y="40" font-size="6">−</text><text stroke="none" fill="white" font-family="Arial,sans-serif" text-anchor="middle" x="49" y="67" font-size="8">I</text></g></svg>

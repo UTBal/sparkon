@@ -8,29 +8,57 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#000000">
-<link rel="stylesheet" href="/games/css/games.css">
-<link rel="stylesheet" href="/games/css/astra-cards.css"><link rel="stylesheet" href="/skins.css"><link rel="stylesheet" href="/games/css/play-hub.css"></head>
-<body data-sparkon-surface="game" class="play-hub">
-<header class="top site-header"><div class="in"><span class="logo-lockup"><a class="logo" data-logo-link href="/" aria-label="SparkON™ home">SparkON</a><sup class="tm-mark" aria-hidden="true">™</sup></span><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">Menu</button><nav id="site-nav" aria-label="Main navigation"><a href="/">Discover</a><a href="/math.html">Science</a><a href="/editions.html">The cards</a><a href="/games/">Play together</a><details class="site-more"><summary>Explore</summary><div><a href="/math.html">Mathematics</a><a href="/physics.html">Physics</a><a href="/chemistry.html">Chemistry</a><a href="/biology.html">Biology</a><a href="/timeline.html">Timeline</a><a href="/about.html">About SparkON</a><a href="/print.html">Print cards</a><a href="/order.html">Get the cards</a><a href="/lab-duel.html">Lab Duel</a></div></details><a class="nav-play" href="/games/play.html">Enter a room ↗</a></nav></div></header>
-<main class="hub-main">
-<section class="hub-hero">
- <div class="hub-copy">
-  <p class="hub-eyebrow">A LITTLE COMPETITION. A BIG DISCOVERY.</p>
-  <h1>Great minds.<br>Game on.</h1>
-  <p class="hub-lead">Bring your cards. Bring your curiosity.<br>Turn your next get-together into a science showdown.</p>
-  <div class="hub-actions"><a class="hub-primary" href="/games/play.html">Create or join a room <span aria-hidden="true">↗</span></a><a class="hub-text-link" href="/games/practice.html">Try a practice round →</a></div>
-  <p class="hub-facts">2–6 players <span>·</span> 8 rounds <span>·</span> Phones + optional TVs</p>
- </div>
- <div class="hub-art"><div class="site-art-showcase" data-public-art><a href="/editions.html" aria-label="Explore the card editions"><div class="hub-original">π</div></a></div><p>Extraordinary cards. Equal playing field.</p></div>
-</section>
-<section class="hub-destinations" aria-label="Choose how to play">
- <a class="hub-destination" href="/games/play.html"><span class="hub-number">01 / YOUR PHONE</span><h2>Take your seat <span aria-hidden="true">↗</span></h2><p>Create a private room or join your friends with a code.</p></a>
- <a class="hub-destination" href="/games/display.html"><span class="hub-number">02 / THE BIG SCREEN</span><h2>Light up the room <span aria-hidden="true">↗</span></h2><p>Open this on a TV browser. Pair it from the host’s phone.</p></a>
- <a class="hub-destination" href="/games/collection.html"><span class="hub-number">03 / YOUR COLLECTION</span><h2>Meet your deck <span aria-hidden="true">↗</span></h2><p>Explore your collection and discover your next favourite card.</p></a>
-</section>
-<section class="hub-how"><div><p class="hub-eyebrow">FROM SOFA TO SHOWDOWN</p><h2>One room.<br>Everyone’s invited.</h2></div><ol><li><b>Make it yours.</b><p>One person creates a room on their phone. Share the room code with your players.</p></li><li><b>Gather your players.</b><p>Friends join on their phones. The host approves them and pairs up to two TVs, even in different homes.</p></li><li><b>Let curiosity win.</b><p>Start when you’re ready. Pick the science, lock your answer and see how everyone did.</p></li></ol></section>
-<details class="hub-pilot"><summary>Accounts and fair play</summary><p>Guest progress is temporary. Google sign-in is available to save your collection. Screen styles are cosmetic; your cards keep their actual editions and scoring is identical.</p><p>Current game scoring runs in the host’s browser. Competitive rewards and card transfers are not available.</p></details>
+<link rel="stylesheet" href="/games/css/game08.css">
+<link rel="stylesheet" href="/spark08/shell.css"><script defer src="/spark08/shell.js"></script></head>
+<body data-sparkon-surface="game" data-game="hub" class="play-hub">
+<a class="skip08" href="#content">Skip to content</a>
+<header class="s8-top"><div class="s8-inner"><a class="brand08" aria-label="SparkON home" href="/"><img src="/spark08/wordmark-gold.svg" width="145" height="24" alt="SparkON™"></a>
+<nav id="s8-nav" aria-label="Main"><a href="/">Home</a><a href="/science.html">Science</a><a href="/editions.html">Cards</a><a href="/films.html">Films</a><a href="/games/" aria-current="page">Play</a>
+<details class="explore08"><summary>Explore <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" width="20" height="20" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div><a href="/timeline.html">Timeline</a><a href="/lab-duel.html">Lab Duel</a><a href="/games/collection.html">My deck</a><a href="/print.html">Print cards</a><a href="/sample.html">Free sample</a><a href="/order.html">Get the cards</a><a href="/about.html">About</a></div></details></nav>
+<a href="/about.html#demo" class="demo08" aria-label="Demo · Work in progress. About this release"><i></i>Demo<span> · Work in progress</span></a>
+<button type="button" class="menu08" aria-expanded="false" aria-controls="s8-nav" aria-label="Open menu"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" width="20" height="20" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h20M2 16h20"/></svg></button>
+</div></header>
+<main id="content" class="hub-main">
+  <section class="hub-intro">
+    <div>
+      <p class="badge">2–6 players &nbsp; · &nbsp; 8 rounds</p>
+      <h1>Play together<span>.</span></h1>
+      <p class="lead">Why does ice float? Pick a card, read the science and lock in your answer. Earn one point for the card and one for the answer.</p>
+      <div class="actions">
+        <a class="btn primary" href="/games/play.html">Create or join a room <span aria-hidden="true">→</span></a>
+        <a class="btn" href="/games/practice.html">Practise solo</a>
+      </div>
+    </div>
+    <a class="hub-fan" href="/editions.html" aria-label="Explore Original, Premium and Hero cards">
+      <span class="game-face"><img src="/spark08/faces/dna-original.webp" alt="Original DNA" width="630" height="880"></span>
+      <span class="game-face"><img src="/spark08/faces/pythagoras-hero.webp" alt="Hero right triangles" width="630" height="880"></span>
+      <span class="game-face"><img src="/spark08/faces/kinetic-energy-premium.webp" alt="Premium kinetic energy" width="630" height="880"></span>
+    </a>
+  </section>
+  <nav class="hub-ways" aria-label="More ways to play">
+    <a href="/games/display.html">
+      <svg aria-hidden="true" viewBox="0 0 32 32"><rect x="2" y="5" width="28" height="19" rx="3"/><path d="M10 28h12m-6 0v-4M6 10v-1h3"/></svg>
+      <h2>Pair a TV <span aria-hidden="true">↗</span></h2>
+      <p>Open this link on a big screen. The host enters the four digits on their phone.</p>
+    </a>
+    <a href="/games/collection.html">
+      <svg aria-hidden="true" viewBox="0 0 32 32"><rect x="10" y="7" width="17" height="23" rx="2.5"/><path d="M7 25 3 6q-.3-2 2-2.4L17 1q2-.3 2.5 2M14 11h4M14 26h9"/><circle cx="18.5" cy="18" r="3.5"/></svg>
+      <h2>My deck <span aria-hidden="true">↗</span></h2>
+      <p>Browse your starter cards or sign in to open a free mixed pack.</p>
+    </a>
+    <a href="/lab-duel.html">
+      <svg aria-hidden="true" viewBox="0 0 32 32"><path d="M10 3h12m-9 0v9L4 26a2 2 0 0 0 2 3h20a2 2 0 0 0 2-3L19 12V3M9 18c4-4 10 4 14 0"/><circle cx="15" cy="22" r="1"/><circle cx="20" cy="24" r="1"/></svg>
+      <h2>Lab Duel <span aria-hidden="true">↗</span></h2>
+      <p>Prefer a tabletop game? Learn to play with printed cards.</p>
+    </a>
+  </nav>
+  <div class="hub-faq">
+    <details><summary>How do we play from different places?</summary><p>One player creates a room and shares its six-character code. Everyone else joins on their own phone. The host approves each player. Once everyone taps “I’m ready”, the host can start the game. You can pair up to two TVs, including one in another home.</p></details>
+    <details><summary>What can I do in this demo?</summary><p>Play as a guest with a temporary deck or sign in with Google to save your cards. Every edition scores the same. The host’s browser calculates the scores. The demo has no purchases, competitive rewards or card transfers.</p></details>
+  </div>
 </main>
-<footer class="hub-footer"><span>SPARKON™ · EVERY BIG IDEA STARTED AS A SPARK</span><a href="/editions.html">Explore the editions →</a></footer>
-<script src="/site.js" defer></script><script type="module" src="/site-art.js"></script>
+<footer class="s8-foot"><div class="s8-inner"><div><a class="brand08" aria-label="SparkON home" href="/"><img src="/spark08/wordmark-gold.svg" width="145" height="24" alt="SparkON™"></a><p>Demo · Work in progress</p></div>
+<nav aria-label="Footer"><a href="/about.html">About</a><a href="/timeline.html">Timeline</a><a href="/lab-duel.html">Lab Duel</a><a href="/print.html">Print</a><a href="/games/collection.html">My deck</a><a href="https://x.com/SparkONsi">@SparkONsi <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" width="20" height="20" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></nav></div>
+<div class="s8-fine"><span>© 2026 SparkON™. All rights reserved.</span><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></div></footer>
+<script type="module" src="/games/js/game-faces.js"></script>
 </body></html>
